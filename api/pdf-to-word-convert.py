@@ -32,7 +32,10 @@ class handler(BaseHTTPRequestHandler):
                 src, dst = Path(tmp) / "input.pdf", Path(tmp) / "output.docx"
                 src.write_bytes(pdf_data)
                 script = Path.cwd() / "scripts" / "pdf_to_word.py"
-                result = subprocess.run([sys.executable, str(script), str(src), str(dst)], capture_output=True, text=True, timeout=240)
+                env = os.environ.copy()
+                deps = [str(p) for p in Path("/tmp/_vc_deps").glob("**/site-packages")]
+                env["PYTHONPATH"] = os.pathsep.join(deps + sys.path + [env.get("PYTHONPATH", "")])
+                result = subprocess.run([sys.executable, str(script), str(src), str(dst)], capture_output=True, text=True, timeout=240, env=env)
                 if result.returncode != 0 or not dst.is_file() or dst.stat().st_size == 0:
                     print("PDF conversion failed:", result.stderr[-4000:])
                     return self.reply(500, b"Conversion failed. Please try another readable PDF.")
