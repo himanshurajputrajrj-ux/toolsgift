@@ -638,14 +638,14 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F8F5ED] dark:bg-[#182235] text-[#202124] dark:text-white">
+    <main className="min-h-screen bg-white dark:bg-[#182235] text-[#202124] dark:text-white">
       <SiteStructuredData />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-black/[0.06] dark:border-white/10 bg-[#F8F5ED] dark:bg-[#182235]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(201,162,39,0.13),transparent_48%)]" />
-        <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-yellow-200/30 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-amber-100/40 blur-3xl" />
+      <section className="relative overflow-hidden border-b border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#182235]">
+        <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(circle_at_50%_0%,rgba(201,162,39,0.13),transparent_48%)] dark:block" />
+        <div className="pointer-events-none absolute -left-32 top-20 hidden h-80 w-80 rounded-full bg-yellow-200/30 blur-3xl dark:block" />
+        <div className="pointer-events-none absolute -right-32 top-10 hidden h-96 w-96 rounded-full bg-amber-100/40 blur-3xl dark:block" />
 
         <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-20 text-center sm:px-8 md:pb-20 md:pt-28">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-black/45 dark:text-slate-400">
@@ -808,7 +808,7 @@ export default function Home() {
       </section>
 
       {/* Trust / Product statement */}
-      <section className="border-t border-black/[0.06] dark:border-white/10 bg-[#F8F5ED] dark:bg-[#182235] px-5 py-16 sm:px-8 md:py-20">
+      <section className="border-t border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#182235] px-5 py-16 sm:px-8 md:py-20">
         <div className="mx-auto max-w-5xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-black/45 dark:text-slate-400">
             {t.home.productLabel}
