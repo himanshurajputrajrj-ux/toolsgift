@@ -37,13 +37,15 @@ export default function ImageMetadataPage() {
     <main className="min-h-screen bg-slate-50">
       <Breadcrumbs toolSlug="image-metadata" />
       <ImageMetadataTool />
+      <RelatedTools
+        tools={[
+          { name: "Image Compressor", href: "/tools/compressor" },
+          { name: "Image Converter", href: "/tools/converter" },
+          { name: "Image Resizer", href: "/tools/resizer" },
+          { name: "WebP Converter", href: "/tools/webp-converter" },
+        ]}
+      />
       <ToolSEOContent toolKey="image-metadata" />
-      <RelatedTools tools={[
-        { name: "Image Compressor", href: "/tools/compressor" },
-        { name: "Image Converter", href: "/tools/converter" },
-        { name: "WebP Converter", href: "/tools/webp-converter" },
-        { name: "Social QR Card", href: "/tools/social-qr-card" }
-      ]} />
     </main>
   );
 }

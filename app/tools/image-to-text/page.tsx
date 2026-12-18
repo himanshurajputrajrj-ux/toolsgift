@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ToolDescription, ToolTitle } from "@/app/components/ToolText";
 import ImageToText from "@/app/components/ImageToText";
+import RelatedTools from "@/app/components/RelatedTools";
 export const metadata: Metadata = {
-  title: "Image to Text Converter - Extract Text from Images",
+  title: "Image to Text Converter Online",
   description:
     "Extract text from JPG, PNG, WebP and other images online with ToolsGift. Free browser-based OCR tool with copy and download options.",
   keywords: [
@@ -57,6 +58,14 @@ export default function ImageToTextPage() {
         <p className="mt-2 text-gray-600 dark:text-gray-400"><ToolDescription slug="image-to-text" /></p>
       </div>
       <ImageToText />
+      <RelatedTools
+        tools={[
+          { name: "Image Converter", href: "/tools/converter" },
+          { name: "Image to Word", href: "/tools/image-to-word" },
+          { name: "Word Counter", href: "/tools/word-counter" },
+          { name: "Character Counter", href: "/tools/character-counter" },
+        ]}
+      />
       <section className="mt-12 space-y-6 text-gray-700 dark:text-gray-300">
         <div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white"><ToolTitle slug="image-to-text" /></h2>

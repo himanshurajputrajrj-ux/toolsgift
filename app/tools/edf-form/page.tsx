@@ -4,7 +4,7 @@ import RelatedTools from "../../components/RelatedTools";
 import ToolSEOContent from "../../components/ToolSEOContent";
 import EDFForm from "../../components/EDFForm";
 export const metadata: Metadata = {
-  title: "RBI EDF Form Generator Online | ToolsGift",
+  title: "RBI EDF Form Generator Online",
   description:
     "Fill export declaration form details and generate a completed RBI EDF PDF online with ToolsGift.",
   alternates: { canonical: "/tools/edf-form" },
@@ -42,13 +42,14 @@ export default function EDFFormPage() {
         }}
       />
       <EDFForm />
-      <ToolSEOContent toolKey="edf-form" />
       <RelatedTools
         tools={[
           { name: "PDF Tools", href: "/pdf-tools" },
-          { name: "Image Tools", href: "/image-tools" },
+          { name: "PDF Editor", href: "/tools/pdf-editor" },
+          { name: "Sign PDF", href: "/tools/pdf-signer" },
         ]}
       />
+      <ToolSEOContent toolKey="edf-form" />
     </main>
   );
 }

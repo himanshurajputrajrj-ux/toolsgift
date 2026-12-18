@@ -6,7 +6,7 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Merge PDF Online",
   description:
-    "Merge multiple PDF files into one PDF document online quickly and easily with ToolsGift.",
+    "Merge multiple PDF files online into one document, then download the combined PDF.",
   keywords: [
     "merge PDF",
     "merge PDF online",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Merge PDF Online | ToolsGift",
     description:
-      "Merge multiple PDF files into one PDF document online quickly and easily.",
+      "Merge multiple PDF files online into one document and download the combined PDF.",
     url: "/tools/pdf-merger",
     type: "website",
   },

@@ -1,6 +1,7 @@
 ﻿"use client";
 
-import { DragEvent, useRef, useState } from "react";
+import RelatedTools from "./RelatedTools";
+import { DragEvent, useEffect, useRef, useState } from "react";
 import { getToolText } from "@/app/i18n/translations";
 import { useLanguage } from "@/app/providers/LanguageProvider";
 
@@ -8,6 +9,8 @@ type OutputFormat = "image/jpeg" | "image/png" | "image/webp";
 
 export default function ImageConverter() {
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewUrlRef = useRef("");
+  const resultUrlRef = useRef("");
   const { locale, t } = useLanguage();
   const toolText = getToolText(locale, "converter");
 
@@ -26,6 +29,14 @@ export default function ImageConverter() {
 
   const maxFileSize = 25 * 1024 * 1024;
 
+  useEffect(
+    () => () => {
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    },
+    []
+  );
+
   const formatName = (type: OutputFormat) => {
     if (type === "image/jpeg") return "JPG";
     if (type === "image/png") return "PNG";
@@ -33,12 +44,6 @@ export default function ImageConverter() {
   };
 
   const handleFile = (selectedFile: File) => {
-    setError("");
-    setResult(null);
-    setResultSize(null);
-    setShareUrl("");
-    setShareMessage("");
-
     if (!selectedFile.type.startsWith("image/")) {
       setError(t.messages.invalidFile);
       return;
@@ -49,9 +54,20 @@ export default function ImageConverter() {
       return;
     }
 
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    previewUrlRef.current = "";
+    resultUrlRef.current = "";
+    setError("");
+    setResult(null);
+    setResultSize(null);
+    setShareUrl("");
+    setShareMessage("");
+
     setFile(selectedFile);
 
     const url = URL.createObjectURL(selectedFile);
+    previewUrlRef.current = url;
     setPreview(url);
   };
 
@@ -77,6 +93,10 @@ export default function ImageConverter() {
   };
 
   const removeFile = () => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    previewUrlRef.current = "";
+    resultUrlRef.current = "";
     setFile(null);
     setPreview("");
     setResult(null);
@@ -91,10 +111,14 @@ export default function ImageConverter() {
   };
 
   const convertImage = () => {
-    if (!file) return;
+    if (!file || !preview) return;
 
     setLoading(true);
     setError("");
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    resultUrlRef.current = "";
+    setResult(null);
+    setResultSize(null);
 
     const image = new Image();
 
@@ -133,6 +157,7 @@ export default function ImageConverter() {
 
           const outputUrl = URL.createObjectURL(blob);
 
+          resultUrlRef.current = outputUrl;
           setResult(outputUrl);
           setResultSize(blob.size);
           setShareUrl("");
@@ -149,7 +174,7 @@ export default function ImageConverter() {
       setLoading(false);
     };
 
-    image.src = URL.createObjectURL(file);
+    image.src = preview;
   };
 
   const downloadResult = () => {
@@ -502,6 +527,16 @@ export default function ImageConverter() {
               </div>
             )}
           </div>
+        </div>
+      <RelatedTools
+        tools={[
+          { name: "Image Compressor", href: "/tools/compressor" },
+          { name: "Image Resizer", href: "/tools/resizer" },
+          { name: "WebP Converter", href: "/tools/webp-converter" },
+          { name: "Batch Converter", href: "/tools/batch-converter" },
+        ]}
+      />
+        <div className="mx-auto w-full max-w-4xl">
           <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm md:p-8">
             <div className="mx-auto max-w-3xl">
               <h2 className="text-2xl font-bold text-slate-900">

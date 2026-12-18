@@ -6,7 +6,7 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Compress PDF Online",
   description:
-    "Compress PDF files online and reduce document file size quickly and easily with ToolsGift.",
+    "Compress PDF files online and download a processed version for sharing or storage.",
   keywords: [
     "compress PDF",
     "compress PDF online",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Compress PDF Online | ToolsGift",
     description:
-      "Compress PDF files online and reduce document file size quickly and easily.",
+      "Compress PDF files online and download a processed version for sharing or storage.",
     url: "/tools/pdf-compressor",
     type: "website",
   },

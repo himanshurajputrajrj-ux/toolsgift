@@ -1,12 +1,15 @@
 ﻿"use client";
 
-import { DragEvent, useRef, useState } from "react";
+import RelatedTools from "./RelatedTools";
+import { DragEvent, useEffect, useRef, useState } from "react";
 import ShareResult from "./ShareResult";
 import { getToolText } from "@/app/i18n/translations";
 import { useLanguage } from "@/app/providers/LanguageProvider";
 
 export default function ImageResizer() {
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewUrlRef = useRef("");
+  const resultUrlRef = useRef("");
   const { locale, t } = useLanguage();
   const toolText = getToolText(locale, "resizer");
 
@@ -28,11 +31,15 @@ export default function ImageResizer() {
 
   const maxFileSize = 25 * 1024 * 1024;
 
-  const handleFile = (selectedFile: File) => {
-    setError("");
-    setResult(null);
-    setResultSize(null);
+  useEffect(
+    () => () => {
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    },
+    []
+  );
 
+  const handleFile = (selectedFile: File) => {
     if (!selectedFile.type.startsWith("image/")) {
       setError(t.messages.invalidFile);
       return;
@@ -43,7 +50,22 @@ export default function ImageResizer() {
       return;
     }
 
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    previewUrlRef.current = "";
+    resultUrlRef.current = "";
+    setError("");
+    setFile(null);
+    setResult(null);
+    setPreview("");
+    setResultSize(null);
+    setWidth(0);
+    setHeight(0);
+    setOriginalWidth(0);
+    setOriginalHeight(0);
+
     const url = URL.createObjectURL(selectedFile);
+    previewUrlRef.current = url;
     const image = new Image();
 
     image.onload = () => {
@@ -59,6 +81,7 @@ export default function ImageResizer() {
 
     image.onerror = () => {
       URL.revokeObjectURL(url);
+      previewUrlRef.current = "";
       setError(t.messages.somethingWentWrong);
     };
 
@@ -111,7 +134,7 @@ export default function ImageResizer() {
   };
 
   const resizeImage = () => {
-    if (!file) return;
+    if (!file || !preview) return;
 
     if (width <= 0 || height <= 0) {
       setError("Width and height must be greater than 0.");
@@ -125,6 +148,8 @@ export default function ImageResizer() {
 
     setLoading(true);
     setError("");
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    resultUrlRef.current = "";
     setResult(null);
     setResultSize(null);
 
@@ -162,6 +187,7 @@ export default function ImageResizer() {
 
           const outputUrl = URL.createObjectURL(blob);
 
+          resultUrlRef.current = outputUrl;
           setResult(outputUrl);
           setResultSize(blob.size);
           setLoading(false);
@@ -176,7 +202,7 @@ export default function ImageResizer() {
       setLoading(false);
     };
 
-    image.src = URL.createObjectURL(file);
+    image.src = preview;
   };
 
   const downloadResult = () => {
@@ -200,6 +226,10 @@ export default function ImageResizer() {
   };
 
   const removeFile = () => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    previewUrlRef.current = "";
+    resultUrlRef.current = "";
     setFile(null);
     setPreview("");
     setResult(null);
@@ -508,6 +538,14 @@ export default function ImageResizer() {
           </div>
         </div>
       </div>
+      <RelatedTools
+        tools={[
+          { name: "Image Compressor", href: "/tools/compressor" },
+          { name: "Image Converter", href: "/tools/converter" },
+          { name: "Image Cropper", href: "/tools/cropper" },
+          { name: "Batch Converter", href: "/tools/batch-converter" },
+        ]}
+      />
       <section className="mx-auto mt-10 max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
         <h2 className="text-2xl font-bold text-slate-900">What is an Image Resizer?</h2>
         <p className="mt-3 leading-7 text-slate-600">

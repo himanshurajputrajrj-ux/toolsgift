@@ -1,12 +1,15 @@
 ﻿"use client";
 
-import { DragEvent, useRef, useState } from "react";
+import RelatedTools from "./RelatedTools";
+import { DragEvent, useEffect, useRef, useState } from "react";
 import ShareResult from "./ShareResult";
 import { getToolText } from "@/app/i18n/translations";
 import { useLanguage } from "@/app/providers/LanguageProvider";
 
 export default function ImageCropper() {
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewUrlRef = useRef("");
+  const resultUrlRef = useRef("");
   const { locale, t } = useLanguage();
   const toolText = getToolText(locale, "cropper");
 
@@ -29,11 +32,15 @@ export default function ImageCropper() {
 
   const maxFileSize = 25 * 1024 * 1024;
 
-  const handleFile = (selectedFile: File) => {
-    setError("");
-    setResult(null);
-    setResultSize(null);
+  useEffect(
+    () => () => {
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    },
+    []
+  );
 
+  const handleFile = (selectedFile: File) => {
     if (!selectedFile.type.startsWith("image/")) {
       setError(t.messages.invalidFile);
       return;
@@ -44,7 +51,24 @@ export default function ImageCropper() {
       return;
     }
 
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    previewUrlRef.current = "";
+    resultUrlRef.current = "";
+    setError("");
+    setFile(null);
+    setResult(null);
+    setPreview("");
+    setResultSize(null);
+    setOriginalWidth(0);
+    setOriginalHeight(0);
+    setCropX(0);
+    setCropY(0);
+    setCropWidth(0);
+    setCropHeight(0);
+
     const url = URL.createObjectURL(selectedFile);
+    previewUrlRef.current = url;
     const image = new Image();
 
     image.onload = () => {
@@ -63,6 +87,7 @@ export default function ImageCropper() {
 
     image.onerror = () => {
       URL.revokeObjectURL(url);
+      previewUrlRef.current = "";
       setError(t.messages.somethingWentWrong);
     };
 
@@ -91,7 +116,7 @@ export default function ImageCropper() {
   };
 
   const cropImage = () => {
-    if (!file) return;
+    if (!file || !preview) return;
 
     if (cropWidth <= 0 || cropHeight <= 0) {
       setError("Crop width and height must be greater than 0.");
@@ -115,6 +140,8 @@ export default function ImageCropper() {
 
     setLoading(true);
     setError("");
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    resultUrlRef.current = "";
     setResult(null);
     setResultSize(null);
 
@@ -162,6 +189,7 @@ export default function ImageCropper() {
 
           const outputUrl = URL.createObjectURL(blob);
 
+          resultUrlRef.current = outputUrl;
           setResult(outputUrl);
           setResultSize(blob.size);
           setLoading(false);
@@ -176,7 +204,7 @@ export default function ImageCropper() {
       setLoading(false);
     };
 
-    image.src = URL.createObjectURL(file);
+    image.src = preview;
   };
 
   const downloadResult = () => {
@@ -200,6 +228,10 @@ export default function ImageCropper() {
   };
 
   const removeFile = () => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
+    previewUrlRef.current = "";
+    resultUrlRef.current = "";
     setFile(null);
     setPreview("");
     setResult(null);
@@ -534,6 +566,21 @@ export default function ImageCropper() {
         </div>
       </div>
 
+      <RelatedTools
+
+        tools={[
+
+          { name: "Image Resizer", href: "/tools/resizer" },
+
+          { name: "Image Compressor", href: "/tools/compressor" },
+
+          { name: "Image Enhancer", href: "/tools/enhancer" },
+
+          { name: "Passport Photo", href: "/tools/passport-photo" },
+
+        ]}
+
+      />
       <section className="mx-auto mt-10 max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
         <h2 className="text-2xl font-bold text-slate-900">What is an Image Cropper?</h2>
         <p className="mt-3 leading-7 text-slate-600">

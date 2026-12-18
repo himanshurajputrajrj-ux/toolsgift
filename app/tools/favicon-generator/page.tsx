@@ -3,7 +3,7 @@ import { ToolDescription, ToolTitle } from "@/app/components/ToolText";
 import Link from "next/link";
 import FaviconGenerator from "@/app/components/FaviconGenerator";
 export const metadata: Metadata = {
-  title: "Favicon Generator Online - Create Favicons from Images",
+  title: "Favicon Generator Online",
   description:
     "Create favicon images online from PNG, JPG, WebP or SVG files with ToolsGift. Generate multiple favicon sizes for websites and apps for free.",
   keywords: [

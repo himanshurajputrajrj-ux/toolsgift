@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ToolDescription, ToolTitle } from "@/app/components/ToolText";
 import CharacterCounter from "@/app/components/CharacterCounter";
 export const metadata: Metadata = {
-  title: "Character Counter Online - Count Characters & Spaces",
+  title: "Character Counter Online",
   description:
     "Count characters, characters without spaces, words, sentences and paragraphs with the free ToolsGift Character Counter.",
   keywords: [

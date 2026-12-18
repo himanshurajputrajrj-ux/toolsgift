@@ -1,12 +1,15 @@
 ﻿"use client";
 
-import { useRef, useState } from "react";
+import RelatedTools from "./RelatedTools";
+import { useEffect, useRef, useState } from "react";
 import ShareResult from "./ShareResult";
 import { getToolText } from "@/app/i18n/translations";
 import { useLanguage } from "@/app/providers/LanguageProvider";
 
 export default function ImageRotator() {
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewUrlRef = useRef("");
+  const downloadUrlRef = useRef("");
   const { locale, t } = useLanguage();
   const toolText = getToolText(locale, "rotator");
 
@@ -17,14 +20,27 @@ export default function ImageRotator() {
   const [downloadUrl, setDownloadUrl] = useState("");
   const [message, setMessage] = useState("");
 
+  useEffect(
+    () => () => {
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
+    },
+    []
+  );
+
   const handleFile = (selectedFile: File | null) => {
     if (!selectedFile || !selectedFile.type.startsWith("image/")) {
       setMessage(t.messages.invalidFile);
       return;
     }
 
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
+    downloadUrlRef.current = "";
     setFile(selectedFile);
-    setPreview(URL.createObjectURL(selectedFile));
+    const previewUrl = URL.createObjectURL(selectedFile);
+    previewUrlRef.current = previewUrl;
+    setPreview(previewUrl);
     setDownloadUrl("");
     setMessage("");
   };
@@ -36,6 +52,9 @@ export default function ImageRotator() {
     setMessage("");
 
     const image = new Image();
+    if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
+    downloadUrlRef.current = "";
+    setDownloadUrl("");
 
     image.onload = () => {
       const canvas = document.createElement("canvas");
@@ -74,12 +93,9 @@ export default function ImageRotator() {
             return;
           }
 
-          if (downloadUrl) {
-            URL.revokeObjectURL(downloadUrl);
-          }
-
           const url = URL.createObjectURL(blob);
 
+          downloadUrlRef.current = url;
           setDownloadUrl(url);
           setMessage("Image rotated successfully!");
           setIsRotating(false);
@@ -94,12 +110,14 @@ export default function ImageRotator() {
       setMessage(t.messages.somethingWentWrong);
     };
 
-    image.src = URL.createObjectURL(file);
+    image.src = preview;
   };
 
   const reset = () => {
-    if (preview) URL.revokeObjectURL(preview);
-    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current);
+    previewUrlRef.current = "";
+    downloadUrlRef.current = "";
 
     setFile(null);
     setPreview("");
@@ -113,7 +131,8 @@ export default function ImageRotator() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto">
+    <>
+      <div className="w-full max-w-4xl mx-auto">
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
 
         {!file ? (
@@ -282,6 +301,16 @@ export default function ImageRotator() {
         )}
 
       </div>
+      </div>
+      <RelatedTools
+        tools={[
+          { name: "Image Cropper", href: "/tools/cropper" },
+          { name: "Image Resizer", href: "/tools/resizer" },
+          { name: "Image Compressor", href: "/tools/compressor" },
+          { name: "Image Converter", href: "/tools/converter" },
+        ]}
+      />
+      <div className="w-full max-w-4xl mx-auto">
       <section className="mx-auto mt-10 max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
         <h2 className="text-2xl font-bold text-slate-900">What is an Image Rotator?</h2>
         <p className="mt-3 leading-7 text-slate-600">
@@ -300,7 +329,8 @@ export default function ImageRotator() {
           ToolsGift processes image rotation directly in your web browser using standard image and canvas features. The image is rotated locally in the browser rather than being uploaded to a server by this tool.
         </p>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
 

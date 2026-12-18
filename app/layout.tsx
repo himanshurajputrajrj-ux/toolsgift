@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "ToolsGift is a free collection of online tools for images, PDFs, text and everyday files — compress, convert, resize, merge, split and edit files in your browser.",
+    "Explore free online tools to compress, convert, resize, merge and edit images, PDFs, text and other everyday files.",
 
   keywords: [
     "ToolsGift",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     siteName: "ToolsGift",
     title: "ToolsGift | Free Online Tools for Images, PDFs & Files",
     description:
-      "A free collection of online image, PDF and file tools for compressing, converting, resizing, merging and editing files in your browser.",
+      "Explore free online tools to compress, convert, resize, merge and edit images, PDFs and other everyday files.",
     url: "https://www.toolsgift.com",
     images: [
       {
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ToolsGift | Free Online Tools for Images, PDFs & Files",
     description:
-      "A free collection of online image, PDF and file tools for everyday file processing.",
+      "Free online tools to compress, convert, resize, merge and edit images, PDFs and everyday files.",
     images: ["/toolsgift-og.jpg"],
   },
 

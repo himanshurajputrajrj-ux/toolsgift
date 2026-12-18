@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
+import RelatedTools from "./RelatedTools";
+import { useEffect, useRef, useState } from "react";
 import ShareResult from "./ShareResult";
 import { getToolText } from "@/app/i18n/translations";
 import { useLanguage } from "@/app/providers/LanguageProvider";
@@ -10,12 +11,24 @@ type ConvertedFile = {
 };
 export default function HeicToJpg() {
   const inputRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<ConvertedFile | null>(null);
   const { locale, t } = useLanguage();
   const toolText = getToolText(locale, "heic-to-jpg");
   const [file, setFile] = useState<File | null>(null);
   const [result, setResult] = useState<ConvertedFile | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    resultRef.current = result;
+  }, [result]);
+
+  useEffect(
+    () => () => {
+      if (resultRef.current) URL.revokeObjectURL(resultRef.current.preview);
+    },
+    []
+  );
   const formatSize = (bytes: number) => {
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -23,7 +36,6 @@ export default function HeicToJpg() {
   };
   const selectFile = (selectedFile: File) => {
     setError("");
-    setResult(null);
     const isHeic =
       selectedFile.type === "image/heic" ||
       selectedFile.type === "image/heif" ||
@@ -36,6 +48,8 @@ export default function HeicToJpg() {
       setError(t.messages.fileTooLarge);
       return;
     }
+    if (result) URL.revokeObjectURL(result.preview);
+    setResult(null);
     setFile(selectedFile);
   };
   const handleFileChange = (
@@ -110,7 +124,7 @@ export default function HeicToJpg() {
     link.click();
     document.body.removeChild(link);
 
-    URL.revokeObjectURL(downloadUrl);
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
   };
   const removeFile = () => {
     if (result) {
@@ -295,6 +309,16 @@ export default function HeicToJpg() {
             </div>
           </section>
         )}
+      </div>
+      <RelatedTools
+        tools={[
+          { name: "Image Converter", href: "/tools/converter" },
+          { name: "Image Compressor", href: "/tools/compressor" },
+          { name: "Compress Image to KB", href: "/tools/compress-image-to-kb" },
+          { name: "Image Resizer", href: "/tools/resizer" },
+        ]}
+      />
+      <div className="mx-auto w-full max-w-5xl">
         <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm md:p-8">
           <div className="mx-auto max-w-3xl">
             <h2 className="text-2xl font-bold text-slate-900">

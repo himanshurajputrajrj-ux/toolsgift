@@ -13,10 +13,19 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".vercel/**",
+    "node_modules/**",
     "out/**",
     "build/**",
+    "dist/**",
+    "coverage/**",
+    ".turbo/**",
+    ".output/**",
+    "output/**",
     "next-env.d.ts",
     "backup/**",
+    "bulk-tools-hidden-backup-*/**",
+    "share-backup-*/**",
     "public/**",
   ]),
 ]);

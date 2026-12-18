@@ -7,7 +7,7 @@ import {
 import Link from "next/link";
 import UnitConverter from "@/app/components/UnitConverter";
 export const metadata: Metadata = {
-  title: "Unit Converter Online - Length, Weight & Temperature",
+  title: "Unit Converter Online",
   description:
     "Convert length, weight and temperature units online with the free Unit Converter from ToolsGift.",
   keywords: [

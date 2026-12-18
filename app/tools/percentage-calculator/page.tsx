@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ToolDescription, ToolTitle } from "@/app/components/ToolText";
 import PercentageCalculator from "@/app/components/PercentageCalculator";
 export const metadata: Metadata = {
-  title: "Percentage Calculator Online - Calculate Percentages",
+  title: "Percentage Calculator Online",
   description:
     "Calculate percentages online with the free ToolsGift Percentage Calculator. Find a percentage of any number instantly.",
   keywords: [

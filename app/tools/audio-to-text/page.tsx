@@ -4,7 +4,7 @@ import AudioToText from "../../components/AudioToText";
 import ToolSEOContent from "../../components/ToolSEOContent";
 
 export const metadata: Metadata = {
-  title: "Audio to Text Transcription Online - Free Speech to Text Tool",
+  title: "Audio to Text Converter Online",
   description:
     "Turn audio recordings into editable text for free with the ToolsGift Audio to Text tool. Transcribe MP3, WAV, FLAC, OGG and M4A files privately in your browser.",
   keywords: [

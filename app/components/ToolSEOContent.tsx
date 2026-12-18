@@ -25,6 +25,7 @@ const RELATED_TOOLS: Record<string, RelatedTool[]> = {
     { name: "PDF Organizer", href: "/tools/pdf-organizer" },
     { name: "PDF Merger", href: "/tools/pdf-merger" },
     { name: "PDF Splitter", href: "/tools/pdf-splitter" },
+    { name: "PDF Summarizer", href: "/tools/pdf-summarizer" },
   ],
   "pdf-compressor": [
     { name: "PDF Merger", href: "/tools/pdf-merger" },
@@ -49,6 +50,7 @@ const RELATED_TOOLS: Record<string, RelatedTool[]> = {
     { name: "PDF Signer", href: "/tools/pdf-signer" },
     { name: "PDF Protector", href: "/tools/pdf-protector" },
     { name: "PDF Redactor", href: "/tools/pdf-redactor" },
+    { name: "PDF Page Numbers", href: "/tools/pdf-page-numbers" },
   ],
   "pdf-merger": [
     { name: "PDF Compressor", href: "/tools/pdf-compressor" },
@@ -85,6 +87,7 @@ const RELATED_TOOLS: Record<string, RelatedTool[]> = {
     { name: "PDF Protector", href: "/tools/pdf-protector" },
     { name: "PDF Unlocker", href: "/tools/pdf-unlocker" },
     { name: "PDF Merger", href: "/tools/pdf-merger" },
+    { name: "PDF Editor", href: "/tools/pdf-editor" },
   ],
   "pdf-rotator": [
     { name: "PDF Cropper", href: "/tools/pdf-cropper" },
@@ -121,6 +124,7 @@ const RELATED_TOOLS: Record<string, RelatedTool[]> = {
     { name: "PDF Compressor", href: "/tools/pdf-compressor" },
     { name: "PDF Cropper", href: "/tools/pdf-cropper" },
     { name: "PDF Rotator", href: "/tools/pdf-rotator" },
+    { name: "PDF to Word", href: "/tools/pdf-to-word" },
   ],
   "pdf-to-markdown": [
     { name: "PDF to Word", href: "/tools/pdf-to-word" },
@@ -133,12 +137,14 @@ const RELATED_TOOLS: Record<string, RelatedTool[]> = {
     { name: "PDF Repair", href: "/tools/pdf-repair" },
     { name: "PDF Protector", href: "/tools/pdf-protector" },
     { name: "PDF Organizer", href: "/tools/pdf-organizer" },
+    { name: "PDF to Excel", href: "/tools/pdf-to-excel" },
   ],
   "pdf-to-powerpoint": [
     { name: "PDF to Word", href: "/tools/pdf-to-word" },
     { name: "PDF to Excel", href: "/tools/pdf-to-excel" },
     { name: "PDF to Markdown", href: "/tools/pdf-to-markdown" },
     { name: "PowerPoint to PDF", href: "/tools/powerpoint-to-pdf" },
+    { name: "PDF Comparer", href: "/tools/pdf-comparer" },
   ],
   "pdf-to-word": [
     { name: "PDF to Excel", href: "/tools/pdf-to-excel" },
@@ -151,6 +157,7 @@ const RELATED_TOOLS: Record<string, RelatedTool[]> = {
     { name: "PDF to Word", href: "/tools/pdf-to-word" },
     { name: "PDF to Markdown", href: "/tools/pdf-to-markdown" },
     { name: "PDF Editor", href: "/tools/pdf-editor" },
+    { name: "PDF Comparer", href: "/tools/pdf-comparer" },
   ],
   "pdf-unlocker": [
     { name: "PDF Protector", href: "/tools/pdf-protector" },
@@ -211,6 +218,7 @@ const RELATED_TOOLS: Record<string, RelatedTool[]> = {
     { name: "OCR PDF", href: "/tools/ocr-pdf" },
     { name: "PDF Compressor", href: "/tools/pdf-compressor" },
     { name: "PDF Organizer", href: "/tools/pdf-organizer" },
+    { name: "PDF to JPG", href: "/tools/pdf-to-jpg" },
   ],
   "social-qr-card": [
     { name: "Image Converter", href: "/tools/converter" },
@@ -253,14 +261,57 @@ const RELATED_TOOLS: Record<string, RelatedTool[]> = {
     { name: "PowerPoint to PDF", href: "/tools/powerpoint-to-pdf" },
     { name: "Excel to PDF", href: "/tools/excel-to-pdf" },
     { name: "PDF Compressor", href: "/tools/pdf-compressor" },
+    { name: "HTML to PDF", href: "/tools/html-to-pdf" },
+    { name: "Shipping Label PDF", href: "/tools/shipping-label-pdf" },
+    { name: "Scan to PDF", href: "/tools/scan-to-pdf" },
   ],
   "shipping-label-pdf": [
     { name: "PDF Cropper", href: "/tools/pdf-cropper" },
     { name: "PDF Editor", href: "/tools/pdf-editor" },
     { name: "PDF Organizer", href: "/tools/pdf-organizer" },
     { name: "PDF Page Numbers", href: "/tools/pdf-page-numbers" },
+    { name: "HTML to PDF", href: "/tools/html-to-pdf" },
   ],
-};const TOOLS: Record<string, ToolData> = {
+};
+
+type FAQItem = [question: string, answer: string];
+
+// Practical answers for the 31 PDF tool pages listed in the public sitemap.
+const TOOL_FAQS: Record<string, FAQItem> = {
+  "pdf-merger": ["How do I combine PDF files in a chosen order?", "Add the supported PDFs, arrange them in the order you want, and create the merged document. Review the page sequence in the output."],
+  "pdf-splitter": ["Can I split a PDF by page range?", "Choose the split method or page ranges offered by the tool, then check the generated files to confirm the pages are grouped as intended."],
+  "pdf-compressor": ["How can I reduce the size of a PDF?", "Use the compressor's available settings to create a smaller copy of a supported PDF. The size and visual result depend on the source document and options selected."],
+  "pdf-to-word": ["Will a converted Word file exactly match the PDF?", "Conversion makes supported PDF content editable in Word, but complex layouts can change. Review the document and adjust formatting where needed."],
+  "pdf-to-powerpoint": ["Can I edit slides converted from a PDF?", "The tool creates a PowerPoint file from supported PDF content. Layout and editability depend on the source, so review the slides after conversion."],
+  "pdf-to-excel": ["Can every PDF table be converted to Excel?", "Results depend on how the source PDF represents its tables. Review rows and columns in the exported spreadsheet and correct any recognition differences."],
+  "word-to-pdf": ["Will Word to PDF preserve document formatting?", "The tool creates a PDF copy of a supported Word document. Check page breaks, fonts and images in the output before sharing it."],
+  "powerpoint-to-pdf": ["Why convert a presentation to PDF?", "A PDF can make slides easier to share or print consistently. Check slide sizing and content in the converted file."],
+  "excel-to-pdf": ["How can I keep spreadsheet pages readable in a PDF?", "Convert a supported spreadsheet and review the resulting page layout. Print areas, scaling and sheet structure can affect the PDF output."],
+  "pdf-editor": ["What changes can I make with the PDF Editor?", "Use the editing controls available on the page for supported PDF changes. The available operations depend on the interface and document you provide."],
+  "pdf-to-jpg": ["How do I turn PDF pages into JPG images?", "Provide a supported PDF and use the conversion options to export page images. Check the generated images for the page range and quality you need."],
+  "pdf-signer": ["How do I add a signature to a PDF?", "Use the signature options provided by the tool and review the signed output. A signature mark does not by itself establish legal validity."],
+  "pdf-watermark": ["Can I add a watermark to PDF pages?", "Use the watermark settings to create a marked copy of a supported PDF. Review placement and page coverage in the output."],
+  "pdf-rotator": ["Can I rotate selected pages in a PDF?", "Use the rotation controls available for the document, then check the output to confirm the intended pages and orientation."],
+  "html-to-pdf": ["Can I save HTML content as a PDF?", "Provide the HTML input supported by the tool and create a PDF output. Review the pages because web layouts may render differently in a document."],
+  "pdf-unlocker": ["Which PDFs can the unlocker process?", "The tool handles supported restrictions on documents you are authorized to modify. It cannot guarantee access to every protected or damaged PDF."],
+  "pdf-protector": ["How can I protect a PDF document?", "Configure the protection options offered for a supported PDF. Keep access details safe and check the resulting file before distributing it."],
+  "pdf-organizer": ["Can I rearrange PDF pages?", "Use the page controls to arrange a supported PDF, then export the document and check that the page order is correct."],
+  "pdf-to-pdfa": ["When should I create a PDF/A file?", "PDF/A output is intended for document archiving workflows. Confirm the result meets the requirements of your archive or recipient."],
+  "pdf-repair": ["What can I try if a PDF will not open?", "Try the repair tool with a supported copy of the file. Recovery depends on the damage, so keep the original and review any recovered output."],
+  "pdf-page-numbers": ["Can I add page numbers to a PDF?", "Use the numbering options provided for a supported PDF to create a numbered copy. Review placement and numbering in the output."],
+  "scan-to-pdf": ["How do I combine scanned pages into a PDF?", "Add supported scanned or captured page images and create a PDF from the selected pages. Check page order and readability in the finished file."],
+  "ocr-pdf": ["Can OCR make a scanned PDF searchable?", "OCR can recognize text in supported scans. Recognition quality depends on image clarity and language, so review the extracted text before relying on it."],
+  "pdf-comparer": ["When is comparing two PDFs useful?", "Compare document versions when reviewing revisions or checking a file before sharing. The result depends on the files and comparison options provided."],
+  "pdf-redactor": ["How should I check a redacted PDF?", "Use the redaction controls and verify the exported file carefully before sharing. Confirm sensitive content is removed from the output, not just covered visually."],
+  "pdf-cropper": ["Can I crop PDF pages without changing my original?", "The tool creates a processed output from the supported file. Keep your original separately if you may need the uncropped page area later."],
+  "pdf-forms": ["Can I fill out a PDF form online?", "Provide a supported form and use the fields and controls shown by the tool. Review the completed fields in the saved result before sharing it."],
+  "pdf-summarizer": ["What does a PDF summary include?", "The summarizer creates a condensed version of supported PDF content. Compare the summary with the source when exact wording or full detail matters."],
+  "pdf-translator": ["Can I translate PDF content into another language?", "Select the translation options available for a supported document. Review names, technical terms and formatting in the translated result."],
+  "pdf-to-markdown": ["When is PDF to Markdown conversion useful?", "Convert supported PDF text to Markdown when you want content that is easier to edit or reuse. Review headings, lists and formatting after conversion."],
+  "shipping-label-pdf": ["What should I check before printing a shipping label PDF?", "Verify the address, label dimensions and carrier requirements in the generated PDF before printing or attaching it to a package."],
+};
+
+const TOOLS: Record<string, ToolData> = {
   "background-remover": {
     name: "Background Remover",
     description: "Remove the background from images online to create cleaner product photos, profile graphics and visual assets.",
@@ -713,7 +764,7 @@ export default function ToolSEOContent({
   const name = localized.title === toolKey ? tool.name : localized.title;
   const description = localized.description || tool.description;
 
-  const faq = [
+  const genericFaq: FAQItem[] = [
     [
       `What does ${tool.name} do?`,
       `ToolsGift ${tool.name} is designed to ${tool.action}. It is intended for ${tool.useCase}.`,
@@ -747,29 +798,36 @@ export default function ToolSEOContent({
       `Check that ${tool.input} meets the tool's supported requirements and try again. If the issue continues, test with another compatible file.`,
     ],
   ];
+  const faq = TOOL_FAQS[toolKey]
+    ? [TOOL_FAQS[toolKey], ...genericFaq]
+    : genericFaq;
+  const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  };
+  const faqStructuredDataJson = JSON.stringify(faqStructuredData).replace(
+    /[<>&\u2028\u2029]/g,
+    (character) =>
+      ({
+        "<": "\\u003c",
+        ">": "\\u003e",
+        "&": "\\u0026",
+        "\u2028": "\\u2028",
+        "\u2029": "\\u2029",
+      })[character] ?? character,
+  );
   return (
     <section className="mx-auto mt-10 max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-      <h2 className="text-2xl font-bold text-slate-900">
-        About {name}
-      </h2>
-      <p className="mt-3 leading-7 text-slate-600">{description}</p>
-      <h2 className="mt-7 text-2xl font-bold text-slate-900">
-        How to Use {name}
-      </h2>
-      <p className="mt-3 leading-7 text-slate-600">
-        Start by providing {tool.input}. Then use the available controls to
-        {` ${tool.action}`} and download {tool.output} when processing is
-        complete.
-      </p>
-      <h2 className="mt-7 text-2xl font-bold text-slate-900">
-        Common Uses of {name}
-      </h2>
-      <p className="mt-3 leading-7 text-slate-600">
-        {tool.name} can be useful for {tool.useCase}. Its main benefit is{" "}
-        {tool.benefit}.
-      </p>
     {RELATED_TOOLS[toolKey] && (
-      <div className="mt-8 border-t border-slate-200 pt-6">
+      <div className="mb-8 border-b border-slate-200 pb-6">
         <h2 className="text-2xl font-bold text-slate-900">
           {t.related.title}
         </h2>
@@ -795,9 +853,32 @@ export default function ToolSEOContent({
         </div>
       </div>
     )}
+      <h2 className="text-2xl font-bold text-slate-900">
+        About {name}
+      </h2>
+      <p className="mt-3 leading-7 text-slate-600">{description}</p>
+      <h2 className="mt-7 text-2xl font-bold text-slate-900">
+        How to Use {name}
+      </h2>
+      <p className="mt-3 leading-7 text-slate-600">
+        Start by providing {tool.input}. Then use the available controls to
+        {` ${tool.action}`} and download {tool.output} when processing is
+        complete.
+      </p>
+      <h2 className="mt-7 text-2xl font-bold text-slate-900">
+        Common Uses of {name}
+      </h2>
+      <p className="mt-3 leading-7 text-slate-600">
+        {tool.name} can be useful for {tool.useCase}. Its main benefit is{" "}
+        {tool.benefit}.
+      </p>
     <h2 className="mt-7 text-2xl font-bold text-slate-900">
       Frequently Asked Questions
     </h2>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: faqStructuredDataJson }}
+    />
     <div className="mt-4 space-y-5">
       {faq.map(([question, answer]) => (
         <div key={question}>

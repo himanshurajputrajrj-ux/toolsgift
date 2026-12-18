@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ToolDescription, ToolTitle } from "@/app/components/ToolText";
 import CaseConverter from "@/app/components/CaseConverter";
 export const metadata: Metadata = {
-  title: "Case Converter Online - Uppercase, Lowercase & Title Case",
+  title: "Case Converter Online",
   description:
     "Convert text to uppercase, lowercase, title case or sentence case with the free ToolsGift Case Converter.",
   keywords: [

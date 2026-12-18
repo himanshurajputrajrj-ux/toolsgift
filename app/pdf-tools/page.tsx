@@ -37,8 +37,8 @@ const pdfTools = [
 ];
 
 export const metadata: Metadata = {
-  title: "PDF Tools Online | Free PDF Merge, Split, Convert & Edit Tools",
-  description: "Free collection of online PDF tools to merge, split, compress, convert, edit, sign, protect and optimize PDF files — all in your browser.",
+  title: "Free PDF Tools: Merge, Split & Convert",
+  description: "Merge, split, compress, convert and edit PDF files with free online tools for signing, organizing and more.",
   alternates: {
     canonical: "/pdf-tools",
   },

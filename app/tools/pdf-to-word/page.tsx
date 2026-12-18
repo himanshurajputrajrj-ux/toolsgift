@@ -6,7 +6,7 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "PDF to Word Converter Online",
   description:
-    "Convert PDF files to editable Word DOCX documents online quickly and easily with ToolsGift.",
+    "Convert a PDF file to an editable Word document online and download the DOCX result.",
   keywords: [
     "PDF to Word",
     "PDF to Word converter",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PDF to Word Converter Online | ToolsGift",
     description:
-      "Convert PDF files to editable Word DOCX documents online quickly and easily.",
+      "Convert a PDF file to an editable Word document online and download the DOCX result.",
     url: "/tools/pdf-to-word",
     type: "website",
   },

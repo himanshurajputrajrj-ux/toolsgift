@@ -23,8 +23,8 @@ const imageTools = [
 ];
 
 export const metadata: Metadata = {
-  title: "Image Tools Online | Free Image Editing & Conversion Tools",
-  description: "Free collection of online image tools for compressing, converting, resizing, cropping, enhancing, removing backgrounds and more — all in your browser.",
+  title: "Free Image Tools: Convert, Resize & Edit",
+  description: "Free online image tools to convert, compress, resize, crop, enhance and manage image files.",
   alternates: {
     canonical: "/image-tools",
   },
