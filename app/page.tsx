@@ -763,7 +763,7 @@ export default function Home() {
                         color={getIconColor(tool)}
                       />
 
-                      <span className="rounded-full bg-[#F8F5ED] dark:bg-[#1e293b] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-black/45 dark:text-slate-100">
+                      <span className="rounded-full bg-[#F8F5ED] bg-white dark:bg-[#1e293b] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-black/45 dark:text-slate-100">
                         {t.badges[categoryBadgeKey[tool.category] ?? "other"]}
                       </span>
                     </div>
@@ -783,7 +783,7 @@ export default function Home() {
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl border border-black/[0.08] dark:border-white/10 bg-[#F8F5ED] dark:bg-[#1e293b] px-6 py-16 text-center">
+              <div className="rounded-2xl border border-black/[0.08] dark:border-white/10 bg-[#F8F5ED] bg-white dark:bg-[#1e293b] px-6 py-16 text-center">
                 <div className="text-3xl text-black/35 dark:text-slate-400" aria-hidden="true">
                   ⌕
                 </div>
