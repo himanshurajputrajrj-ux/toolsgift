@@ -561,6 +561,35 @@ const categoryBadgeKey: Record<string, BadgeKey> = {
   Text: "text",
 };
 
+// Keep the homepage focused on the most commonly needed workflows first.
+// The remaining tools retain their existing order after this priority group.
+const homepagePrioritySlugs = [
+  "compressor",
+  "pdf-merger",
+  "pdf-compressor",
+  "pdf-to-word",
+  "resizer",
+  "converter",
+  "image-to-pdf",
+  "pdf-to-jpg",
+  "word-to-pdf",
+  "pdf-splitter",
+  "qr-code-generator",
+  "heic-to-jpg",
+  "cropper",
+  "background-remover",
+  "image-to-text",
+  "pdf-editor",
+  "pdf-signer",
+  "ocr-pdf",
+  "pdf-to-excel",
+  "pdf-to-powerpoint",
+] as const;
+
+const homepagePriorityRank = new Map<string, number>(
+  homepagePrioritySlugs.map((slug, index) => [slug, index])
+);
+
 export default function Home() {
   const { locale, t } = useLanguage();
   const [search, setSearch] = useState("");
@@ -578,7 +607,11 @@ export default function Home() {
           title: text.title,
           description: text.description,
         };
-      }),
+      }).sort(
+        (a, b) =>
+          (homepagePriorityRank.get(a.slug) ?? tools.length) -
+          (homepagePriorityRank.get(b.slug) ?? tools.length)
+      ),
     [locale]
   );
 

@@ -721,9 +721,9 @@ useIsomorphicLayoutEffect(() => {
               </div>
             )}
             {[
-              [t.nav.features, "/#features"],
-              [t.nav.howItWorks, "/#how-it-works"],
-              [t.nav.faq, "/#faq"],
+              [t.nav.features, "/#tools"],
+              [t.nav.howItWorks, "/about#how-it-works"],
+              [t.nav.faq, "/about#faq"],
               [t.footer.about, "/about"],
               [t.footer.contact, "/contact"],
               [t.footer.privacy, "/privacy"],
@@ -901,7 +901,7 @@ useIsomorphicLayoutEffect(() => {
 }`}>
 
               <Link
-                href="/#features"
+                href="/#tools"
                 onClick={closeMenus}
                 className={`block py-4 text-base font-bold ${
   darkMode ? "text-slate-300" : "text-black/75"
@@ -911,7 +911,7 @@ useIsomorphicLayoutEffect(() => {
               </Link>
 
               <Link
-                href="/#how-it-works"
+                href="/about#how-it-works"
                 onClick={closeMenus}
                 className={`block py-4 text-base font-bold ${
   darkMode ? "text-slate-300" : "text-black/75"
@@ -1089,7 +1089,7 @@ useIsomorphicLayoutEffect(() => {
               </div>
 
               <Link
-                href="/#faq"
+                href="/about#faq"
                 onClick={closeMenus}
                 className={`block py-4 text-base font-bold ${
   darkMode ? "text-slate-300" : "text-black/75"

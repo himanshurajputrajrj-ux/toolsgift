@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+
+import { ContactForm } from "@/app/components/ContactForm";
+import { getSessionUser } from "@/app/lib/auth/dal";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -9,94 +13,43 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const current = await getSessionUser();
+
   return (
     <main className="min-h-screen bg-slate-50">
       <article className="mx-auto max-w-4xl px-6 py-16">
         <div className="rounded-2xl bg-white p-8 shadow-sm sm:p-12">
-          <h1 className="text-4xl font-bold text-slate-900">
-            Contact Us
-          </h1>
-
+          <h1 className="text-4xl font-bold text-slate-900">Contact Us</h1>
           <p className="mt-4 text-lg leading-8 text-slate-600">
-            We would love to hear from you. If you have a question, feedback,
-            suggestion, or experience an issue while using ToolsGift, you can
-            contact us through the information provided below.
+            Send the ToolsGift team a message about a question, suggestion, or
+            issue. Sign in to your account to use the contact form.
           </p>
 
-          <div className="mt-10 space-y-8 text-[16px] leading-8 text-slate-700">
-            <section>
-              <h2 className="text-2xl font-semibold text-slate-900">
-                Get in Touch
-              </h2>
-
-              <p className="mt-3">
-                For questions or support related to ToolsGift, please contact
-                us by email. When reporting a technical issue, including the
-                name of the tool and a brief description of the problem can
-                help us understand the issue more quickly.
-              </p>
-
-              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
-                <p className="font-medium text-slate-900">
-                  Email:
-                </p>
-
-                <p className="mt-1 text-slate-600">
-                  support.toolsgift@gmail.com
-                </p>
-              </div>
+          {current ? (
+            <section className="mt-8">
+              <ContactForm
+                initialName={current.user.name}
+                initialEmail={current.user.email}
+              />
             </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-slate-900">
-                Feedback and Suggestions
+          ) : (
+            <section className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6">
+              <h2 className="text-xl font-semibold text-slate-900">
+                Sign in to contact us
               </h2>
-
-              <p className="mt-3">
-                Your feedback helps us improve ToolsGift. You can contact us
-                with suggestions for new tools, improvements to existing
-                features, or comments about the overall website experience.
+              <p className="mt-2 leading-7 text-slate-600">
+                You need to be signed in to access and submit the contact form.
+                After login, you will return to this page.
               </p>
+              <Link
+                href="/login?next=%2Fcontact"
+                className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#202124] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#c9a227] hover:text-[#202124]"
+              >
+                Login
+              </Link>
             </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-slate-900">
-                Reporting a Tool Problem
-              </h2>
-
-              <p className="mt-3">
-                If a tool does not work as expected, please mention the tool
-                name, the type of file you were using, and what happened.
-                Please do not send confidential or sensitive documents unless
-                you are comfortable sharing them and it is necessary to
-                investigate the issue.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-slate-900">
-                Business or Other Inquiries
-              </h2>
-
-              <p className="mt-3">
-                For business-related questions, partnerships, or other
-                inquiries concerning ToolsGift, you can use the same contact
-                email address.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-slate-900">
-                Response Time
-              </h2>
-
-              <p className="mt-3">
-                We will review messages and respond when possible. Response
-                times may vary depending on the nature and volume of requests.
-              </p>
-            </section>
-          </div>
+          )}
         </div>
       </article>
     </main>

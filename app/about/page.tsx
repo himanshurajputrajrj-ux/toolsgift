@@ -56,6 +56,19 @@ export default function AboutPage() {
               </p>
             </section>
 
+            <section id="how-it-works">
+              <h2 className="text-2xl font-semibold text-slate-900">
+                How it works
+              </h2>
+
+              <p className="mt-3">
+                Choose a tool for your task, follow its on-screen instructions
+                to select a file or enter information, then review the result.
+                When a tool provides a download, save the finished file from
+                that tool. The exact steps vary by tool.
+              </p>
+            </section>
+
             <section>
               <h2 className="text-2xl font-semibold text-slate-900">
                 Our Approach
@@ -102,6 +115,45 @@ export default function AboutPage() {
                 introduce new tools, improve existing functionality and update
                 the website experience over time.
               </p>
+            </section>
+
+            <section id="faq">
+              <h2 className="text-2xl font-semibold text-slate-900">
+                Frequently Asked Questions
+              </h2>
+
+              <div className="mt-3 space-y-5">
+                <div>
+                  <h3 className="font-semibold text-slate-900">
+                    What kinds of tools are available?
+                  </h3>
+                  <p className="mt-1">
+                    ToolsGift offers image, PDF, file-conversion and utility
+                    tools. Available options are listed on the tool pages.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold text-slate-900">
+                    Do I need to install software?
+                  </h3>
+                  <p className="mt-1">
+                    ToolsGift runs in a web browser, so no desktop application
+                    is required. Individual tools may have different
+                    processing steps.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold text-slate-900">
+                    How can I contact the ToolsGift team?
+                  </h3>
+                  <p className="mt-1">
+                    Sign in to your ToolsGift account and use the contact form
+                    on the Contact Us page.
+                  </p>
+                </div>
+              </div>
             </section>
 
             <section>
